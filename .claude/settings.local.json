@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Move-Item -Path ''src\\app\\recipes'' -Destination ''src\\app\\(protected)\\recipes''\")",
+      "Bash(pnpm type-check:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm dev:emu:*)",
+      "Bash(timeout:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(tasklist:*)",
+      "Bash(powershell -Command \"Get-Process -Id 16232 | Select-Object ProcessName, Id\")",
+      "Bash(taskkill /F /PID 16232)",
+      "Bash(powershell:*)",
+      "Bash(firebase apphosting:secrets:grantaccess:*)",
+      "Bash(firebase apphosting:backends:list:*)",
+      "Bash(ls:*)",
+      "Bash(nul)",
+      "Bash(pnpm test:coverage:*)",
+      "Bash(taskkill:*)",
+      "Bash(pnpm run stop-dev:*)",
+      "Bash(pnpm test:e2e:*)",
+      "Bash(pnpm exec playwright install:*)",
+      "Bash(pnpm run build:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

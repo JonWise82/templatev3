@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to get user's family ID from users collection
+    function getUserFamilyId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.familyId;
+    }
+
+    // Recipes collection
+    match /recipes/{recipeId} {
+      // Allow read access to published and public recipes
+      allow read: if resource.data.isPublished == true && resource.data.isPublic == true;
+      
+      // Only allow writes by authenticated users (recipe creation/editing - future feature)
+      // For FM-001, we're only reading recipes, so write is restricted
+      allow write: if false;
+    }
+
+    // Users collection (minimal rules needed for favourites service)
+    match /users/{userId} {
+      // Users can read their own document
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+
+      // Prevent clients from creating documents with a forged familyId
+      allow create: if isAuthenticated()
+        && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['familyId']);
+
+      // Allow updates only when the familyId remains unchanged
+      allow update: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.familyId == resource.data.familyId;
+
+      // Disallow client-side deletes; handled by server-side logic if required
+      allow delete: if false;
+    }
+
+    // Family favourites subcollection
+    match /families/{familyId}/favourites/{recipeId} {
+      // Allow read if user belongs to this family
+      allow read: if isAuthenticated() && getUserFamilyId() == familyId;
+      
+      // Allow create/update/delete if user belongs to this family
+      allow write: if isAuthenticated() && getUserFamilyId() == familyId;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

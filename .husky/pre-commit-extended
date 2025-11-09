@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+
+# Extended pre-commit hook with additional checks.
+# Enable the commands below if you want a local experience that fully matches CI.
+
+set -e
+
+printf '\nRunning extended pre-commit checks...\n'
+
+pnpm run pre-commit-checks
+npx lint-staged
+
+# Uncomment to run the full coverage workflow (matches CI coverage enforcement)
+# pnpm run test:coverage
+# pnpm run check-coverage
+
+# Uncomment to include the production build (matches CI build step)
+# pnpm run build
+
+# Uncomment to install browsers and run Playwright E2E tests (matches CI E2E step)
+# pnpm exec playwright install --with-deps chromium
+# pnpm run test:e2e
+
+printf '\n✅ Extended pre-commit checks completed.\n'

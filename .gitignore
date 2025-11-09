@@ -1,0 +1,84 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Node.js dependencies
+/node_modules/
+.pnpm-store/
+.pnp/
+.pnp.js
+
+# Package managers lockfiles
+# keep pnpm-lock.yaml (used by this repo) committed; ignore others that might be generated locally
+package-lock.json
+yarn.lock
+
+# Build outputs
+/.next/
+/out/
+/dist/
+/build/
+
+# Test output
+/coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+.nyc_output/
+
+# Caches
+.cache/
+.parcel-cache/
+.turbo/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment files (local secrets). Keep example files like `.env.example` committed.
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+.env
+
+# IDE/editor directories
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Editor temp files
+*.swp
+*~
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Cache and runtime artifacts
+.eslintcache
+
+# Firebase emulator / config
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Security artifacts
+*.pem
+*.key
+*.crt
+firebase-service-account.json
+
+# Generated / project-specific artifacts
+openapi/openapi.yaml
+
+# Keep next-env.d.ts tracked (it is committed in this repo). Do not ignore it here.
+
